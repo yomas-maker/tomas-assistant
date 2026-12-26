@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOMÁS | Personal AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050b16;
+  color: #d9f3ff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 35px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status {
+  color: #54caff;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+h1 {
+  font-size: 36px;
+  letter-spacing: 12px;
+  color: #8ce1ff;
+  text-shadow: 0 0 20px #159bdc;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #66869e;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.core {
+  width: 210px;
+  height: 210px;
+  border: 2px solid #38bdf8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 25px #087ebd,
+              inset 0 0 30px #087ebd;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+.core::before,
+.core::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #38bdf8;
+  border-radius: 50%;
+}
+
+.core::before {
+  inset: 13px;
+}
+
+.core::after {
+  inset: -12px;
+  border-style: dashed;
+  opacity: .6;
+}
+
+.core span {
+  font-size: 42px;
+  color: #9be8ff;
+  text-shadow: 0 0 20px #38bdf8;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 50px #159bdc,
+                inset 0 0 45px #087ebd;
+  }
+}
+
+.online {
+  color: #50d9b0;
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+
+.message {
+  color: #809db3;
+  font-size: 13px;
+  text-align: center;
+}
+
+.panel {
+  width: 100%;
+  border: 1px solid #17415c;
+  border-radius: 15px;
+  padding: 17px;
+  background: #0a1727;
+  text-align: center;
+}
+
+.panel p {
+  color: #7796ae;
+  font-size: 12px;
+}
+
+.mic {
+  background: #0c2940;
+  border: 1px solid #38bdf8;
+  color: #8ce1ff;
+  padding: 16px 28px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.footer {
+  color: #46657b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+  <div class="status">PERSONAL AI SYSTEM</div>
+
+  <div style="text-align:center">
+    <h1>TOMÁS</h1>
+    <div class="subtitle">
+      TECHNOLOGICAL OPERATIONAL MIND ASSISTANCE SYSTEM
+    </div>
+  </div>
+
+  <div class="core">
+    <span>✦</span>
+  </div>
+
+  <div style="text-align:center">
+    <div class="online">● SYSTEM ONLINE</div>
+    <p class="message" id="greeting">
+      Good evening. TOMÁS is ready to assist.
+    </p>
+  </div>
+
+  <div class="panel">
+    <strong>COMMUNICATION CENTER</strong>
+    <p id="response">Awaiting your instructions.</p>
+    <button class="mic" onclick="greet()">
+      ACTIVATE
+    </button>
+  </div>
+
+  <div class="footer">TOMÁS SYSTEMS © 2026</div>
+
+</main>
+
+<script>
+function greet() {
+  const message = "Hello. TOMÁS is online and ready to assist.";
+  document.getElementById("response").textContent = message;
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance(message);
+    speech.rate = 0.9;
+    speech.pitch = 0.85;
+    window.speechSynthesis.speak(speech);
+  }
+}
+</script>
+</body>
+</html>
